@@ -11,7 +11,7 @@ be helpful for developers.
 ## Install Docker
 
 Docker is available for multiple Linux distributions. Please have a look at the [official
-documentation](https://docs.docker.com/engine/installation/) for the latest installation instructions. Note that it
+documentation](https://docs.docker.com/engine/install/) for the latest installation instructions. Note that it
 might be necessary to install [`docker-compose`](https://docs.docker.com/compose/install/) separately.
 
 ## Start with docker-compose
@@ -24,17 +24,19 @@ The Docker Hub repository has official Docker images for MySQL and MariaDB. H2 i
 that no database container is needed.
 
 `docker-compose` can be used to configure, start and connect all services automatically. The [opencast-docker
-repository](https://github.com/opencast/opencast-docker/tree/master/docker-compose) contains multiple configuration
+repository](https://github.com/opencast/opencast-docker/tree/main/compose) contains multiple configuration
 examples:
 
 | Configuration                            | Compose file                                                                                                                    |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| all-in-one + H2                          | `https://raw.githubusercontent.com/opencast/opencast-docker/<version>/docker-compose/docker-compose.allinone.h2.yml`            |
-| all-in-one + H2 + pyCA                   | `https://raw.githubusercontent.com/opencast/opencast-docker/<version>/docker-compose/docker-compose.allinone.h2+pyca.yml`       |
-| all-in-one + MariaDB                     | `https://raw.githubusercontent.com/opencast/opencast-docker/<version>/docker-compose/docker-compose.allinone.mariadb.yml`       |
-| all-in-one + PostgreSQL                  | `https://raw.githubusercontent.com/opencast/opencast-docker/<version>/docker-compose/docker-compose.allinone.postgresql.yml`    |
-| admin, presentation, worker + MariaDB    | `https://raw.githubusercontent.com/opencast/opencast-docker/<version>/docker-compose/docker-compose.multiserver.mariadb.yml`    |
-| admin, presentation, worker + PostgreSQL | `https://raw.githubusercontent.com/opencast/opencast-docker/<version>/docker-compose/docker-compose.multiserver.postgresql.yml` |
+| all-in-one + H2                          | `https://raw.githubusercontent.com/opencast/opencast-docker/<version>/compose/compose.allinone.h2.yaml`            |
+| all-in-one + H2 + pyCA                   | `https://raw.githubusercontent.com/opencast/opencast-docker/<version>/compose/compose.allinone.h2+pyca.yaml`       |
+| all-in-one + MariaDB                     | `https://raw.githubusercontent.com/opencast/opencast-docker/<version>/compose/compose.allinone.mariadb.yaml`       |
+| all-in-one + PostgreSQL                  | `https://raw.githubusercontent.com/opencast/opencast-docker/<version>/compose/compose.allinone.postgresql.yaml`    |
+| admin, presentation, worker + MariaDB    | `https://raw.githubusercontent.com/opencast/opencast-docker/<version>/compose/compose.multiserver.mariadb.yaml`    |
+| admin, presentation, worker + PostgreSQL | `https://raw.githubusercontent.com/opencast/opencast-docker/<version>/compose/compose.multiserver.postgresql.yaml` |
+
+The `<version>` placeholder in the URLs above should be replaced with either a specific Opencast version (e.g., `18.3`, `19.0`) or a major version with `.x` suffix (e.g., `18.x`, `19.x`) to use the latest development container for that major version. Valid versions can be found at the [opencast-docker branches page](https://github.com/opencast/opencast-docker/branches).
 
 Choose and download a configuration:
 
@@ -43,7 +45,7 @@ $ curl -o docker-compose.yml <URL>
 ```
 
 You might want to edit the compose file and add extra volumes to include custom configurations or workflows (see
-[compose file reference](https://docs.docker.com/compose/compose-file/)).
+[compose file reference](https://docs.docker.com/reference/compose-file/)).
 
 At this point you are ready to start Opencast with the `up` command:
 

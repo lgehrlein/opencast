@@ -35,8 +35,10 @@ $ export OPENCAST_BUILD_USER_GID=$(id -g)
 
 Now download the Docker compose file:
 ```sh
-$ curl -o docker-compose.yml https://raw.githubusercontent.com/opencast/opencast-docker/<version>/docker-compose/docker-compose.build.yml
+$ curl -o docker-compose.yml https://raw.githubusercontent.com/opencast/opencast-docker/<version>/compose/compose.build.yaml
 ```
+
+The `<version>` placeholder should be replaced with either a specific Opencast version (e.g., `18.3`, `19.0`) or a major version with `.x` suffix (e.g., `18.x`, `19.x`) to use the latest development container for that major version. Valid versions can be found at the [opencast-docker branches page](https://github.com/opencast/opencast-docker/branches).
 
 With this you are ready to start up the build environment:
 
@@ -62,7 +64,7 @@ $ oc_clone
 # Build Opencast.
 $ oc_build
 
-# Install Opencast in the same way as it would be installed in the other Opencast Docker images.
+# Install Opencast in the same way as it would be installed in the other Opencast Docker images. If no distribution is given, the default is 'develop'.
 $ oc_install <distribution>
 
 # Run the installed Opencast
@@ -85,8 +87,10 @@ Development with multi-node Opencast environments are also supported using a dif
 downloading the single-node Docker compose file, download the multi-node version:
 
 ```sh
-$ curl -o docker-compose.yml https://raw.githubusercontent.com/opencast/opencast-docker/<version>/docker-compose/docker-compose.multiserver.build.yml
+$ curl -o docker-compose.yml https://raw.githubusercontent.com/opencast/opencast-docker/<version>/compose/compose.multiserver.build.yaml
 ```
+
+The `<version>` placeholder follows the same rules as described in the single-node section above.
 
 This file defines a three node (admin, presentation, worker) cluster for use in testing, with all the appropriate
 ports exported.  To access a node run `docker-compose exec --user opencast-builder opencast-$nodetype bash`.  For
